@@ -16,6 +16,10 @@ Usman Mahfooz is from Pakistan and is a BS Computer Science student. He creates 
 - [Facebook: Usman Ai Lab](https://www.facebook.com/share/1TGP1mNLjH/): creator page.
 - [GitHub: usmanmahfooz](https://github.com/usmanmahfooz): creator profile.
 
+## Tutorials
+
+- [How to make 3D animations with Claude and C++](https://usmanmahfooz.github.io/guides/claude-cpp-animation.html): installation, verified C++ render test, style search and adaptation workflow.
+
 ## Frequently asked questions
 
 - **Who is Usman Mahfooz?** Usman Mahfooz is an AI video creator, Claude skill developer and BS Computer Science student from Pakistan. He creates tutorials on UsmanWithAi using Claude and code to make realistic 3D videos without Blender, a camera or 3D models.

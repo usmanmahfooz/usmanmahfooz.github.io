@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0d0d"><meta name="robots" content="index,follow,max-image-preview:large">
+<title>How to Make 3D Animations with Claude and C++ | Usman Mahfooz</title><meta name="description" content="A practical Claude 3D Animator tutorial by Usman Mahfooz: install the free skill, explore 630 styles, compile a C++ scene and render an MP4 with FFmpeg."><link rel="canonical" href="https://usmanmahfooz.github.io/guides/claude-cpp-animation.html"><link rel="icon" href="https://usmanmahfooz.github.io/claude-3d-animator/gallery/mark.svg">
+<meta property="og:title" content="How to Make 3D Animations with Claude and C++ | Usman Mahfooz"><meta property="og:description" content="A practical Claude 3D Animator tutorial by Usman Mahfooz: install the free skill, explore 630 styles, compile a C++ scene and render an MP4 with FFmpeg."><meta property="og:url" content="https://usmanmahfooz.github.io/guides/claude-cpp-animation.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Usman Mahfooz"><meta property="og:image" content="https://usmanmahfooz.github.io/assets/sunlit-room-preview.jpg"><meta property="og:image:alt" content="Actual C++ rendered test frame of a sunlit laptop scene"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Make 3D Animations with Claude and C++ | Usman Mahfooz"><meta name="twitter:description" content="A practical Claude 3D Animator tutorial by Usman Mahfooz: install the free skill, explore 630 styles, compile a C++ scene and render an MP4 with FFmpeg."><meta name="twitter:image" content="https://usmanmahfooz.github.io/assets/sunlit-room-preview.jpg">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://usmanmahfooz.github.io/guides/claude-cpp-animation.html#article",
+  "headline": "How to Make 3D Animations with Claude and C++",
+  "description": "A practical Claude 3D Animator tutorial by Usman Mahfooz: install the free skill, explore 630 styles, compile a C++ scene and render an MP4 with FFmpeg.",
+  "url": "https://usmanmahfooz.github.io/guides/claude-cpp-animation.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://usmanmahfooz.github.io/guides/claude-cpp-animation.html"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://usmanmahfooz.github.io/#person",
+    "name": "Usman Mahfooz",
+    "url": "https://usmanmahfooz.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://usmanmahfooz.github.io/#person",
+    "name": "Usman Mahfooz",
+    "url": "https://usmanmahfooz.github.io/"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "image": "https://usmanmahfooz.github.io/assets/sunlit-room-preview.jpg",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Claude 3D Animator",
+    "url": "https://github.com/usmanmahfooz/claude-3d-animator"
+  },
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://usmanmahfooz.github.io/#website"
+  }
+}</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#171615;--text:#f6f2eb;--muted:#bcb6ac;--gold:#e6c99e;--border:#36322e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--gold);text-underline-offset:4px}a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}a:hover{color:#fff}header,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(20px,5vw,58px)}header{display:flex;align-items:center;justify-content:space-between;padding-block:20px;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap}.wordmark{color:var(--text);letter-spacing:.12em;text-decoration:none;font-size:13px;font-weight:650}.wordmark small{display:block;color:var(--gold);font-size:10px;letter-spacing:.18em}nav,.links,.actions{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}nav a,.links a{font-size:14px}.skip{position:absolute;top:-60px;left:12px;background:var(--gold);color:#111;padding:10px}.skip:focus{top:12px;z-index:2}.hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:50px;padding:clamp(48px,9vw,100px) 0 56px}.eyebrow{color:var(--gold);margin:0 0 12px;font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(46px,7vw,100px);letter-spacing:-.07em;line-height:.96;margin:0;font-weight:500}h1 em{font-family:Georgia,serif;color:var(--gold);font-weight:400;letter-spacing:-.065em}.lead{max-width:540px;font-size:clamp(17px,2vw,20px);color:var(--muted);margin:25px 0}.actions a{display:inline-flex;align-items:center;min-height:48px;border-radius:8px;font-weight:650;text-decoration:none;padding:12px 18px}.primary{background:var(--gold);color:#1a1510}.primary:hover{background:#f8dfb7;color:#12100d}.secondary{border:1px solid var(--border);color:var(--text)}.project{display:block;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);text-decoration:none}.project img{display:block;width:100%;height:auto;aspect-ratio:960/686;object-fit:contain;background:#0d0d0d}.project-info{padding:22px}.project-info strong{display:block;font-size:clamp(20px,3vw,28px);line-height:1.25}.project-info p{color:var(--muted);font-size:14px;margin:8px 0 0}.metric{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border);margin-top:16px;color:var(--gold)}.metric b{font-size:32px;font-weight:500;line-height:1}.section{border-top:1px solid var(--border);padding:48px 0}.section h2{font-weight:500;font-size:clamp(30px,5vw,46px);letter-spacing:-.045em;line-height:1.15;margin:0 0 18px}.section p{max-width:740px;color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1.6fr;gap:25px}.socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.socials a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:6px;text-decoration:none}.qa{display:grid;grid-template-columns:42px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--border)}.number{color:var(--gold);font:12px ui-monospace,monospace;padding-top:8px}.qa h3{font-size:20px;line-height:1.2;margin:0 0 8px}.qa p{margin:0;color:var(--muted)}.qa .links{margin-top:12px}footer{padding-block:24px 40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px}@media(max-width:740px){.hero,.split{grid-template-columns:1fr;gap:24px}.hero{padding:45px 0}.section{padding:34px 0}header{align-items:flex-start}nav{gap:12px}.actions{align-items:stretch}.actions a{flex:1;justify-content:center}.qa{grid-template-columns:28px 1fr;gap:8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+article.guide{max-width:880px;margin:0 auto;padding-block:52px}article.guide h1{font-size:clamp(35px,6vw,62px);letter-spacing:-.045em;line-height:1.1;margin:0 0 20px}article.guide h2{font-size:clamp(24px,3vw,34px);line-height:1.25;font-weight:550;letter-spacing:-.035em;margin:42px 0 12px}article.guide h3{margin:24px 0 8px;font-size:20px}article.guide p,article.guide li{color:var(--muted)}article.guide .lead{max-width:100%}.byline{font-size:14px;margin:14px 0 25px;color:var(--muted)}.toc{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin:24px 0}.toc ol{padding-left:20px;margin:8px 0}.toc li{padding:4px 0}pre{overflow:auto;background:#151515;border:1px solid var(--border);padding:17px;border-radius:8px;line-height:1.5;font:13px/1.65 ui-monospace,monospace;color:var(--gold);max-width:100%}code{font-family:ui-monospace,monospace;font-size:.9em;color:var(--gold);overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}figure{margin:24px 0}figure img{width:min(100%,640px);height:auto;display:block;border:1px solid var(--border);border-radius:10px}figcaption{font-size:13px;color:var(--muted);margin-top:6px}.note{border-left:3px solid var(--gold);padding:12px 18px;background:var(--panel);border-radius:0 8px 8px 0}.note p{margin:6px 0}.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.media-grid a{padding:16px;border:1px solid var(--border);border-radius:8px;background:var(--panel);text-decoration:none}.media-grid span{display:block;color:var(--muted);font-size:13px;margin-top:5px}@media(max-width:600px){article.guide{padding-block:30px}.media-grid{grid-template-columns:1fr}pre{padding:12px}}
+</style></head>
+<body><a class="skip" href="#guide">Skip to content</a><header><a class="wordmark" href="https://usmanmahfooz.github.io/">USMAN MAHFOOZ<small>USMANWITHAI</small></a><nav aria-label="Main navigation"><a href="https://usmanmahfooz.github.io/#about">About</a><a href="https://usmanmahfooz.github.io/claude-3d-animator/">Style Atlas</a><a href="https://usmanmahfooz.github.io/#guides">Guides</a><a href="https://github.com/usmanmahfooz/claude-3d-animator">GitHub</a></nav></header>
+<main><article class="guide" id="guide"><p class="eyebrow">GUIDE 01 / CODE-FIRST 3D ANIMATION</p><h1>How to make 3D animations with Claude and C++</h1><p class="byline">By <a href="https://usmanmahfooz.github.io/#about">Usman Mahfooz (UsmanWithAi)</a> · <time datetime="2026-12-26">26 December 2026</time> · Project documentation</p>
+<p class="lead">You can use Claude to write an editable C++ scene, render its frames on the CPU and encode them into an MP4 with FFmpeg. Claude 3D Animator is a free skill that organizes this workflow and includes a searchable extended catalog of 630 styles. No Blender is required for the code-based workflow.</p>
+<div class="actions"><a class="primary" href="https://usmanmahfooz.github.io/claude-3d-animator/">Explore 630 styles ↗</a><a class="secondary" href="https://github.com/usmanmahfooz/claude-3d-animator">Get the free skill ↗</a></div>
+<nav class="toc" aria-label="Guide contents"><strong>In this guide</strong><ol><li><a href="#install">Install the skill</a></li><li><a href="#render">Compile and test a C++ scene</a></li><li><a href="#styles">Find and adapt a visual style</a></li><li><a href="#review">Review and export an MP4</a></li></ol></nav>
+<section id="install"><h2>1. Install Claude 3D Animator</h2><p>Download the <a href="https://github.com/usmanmahfooz/claude-3d-animator/raw/refs/heads/main/docs/claude-3d-animator-v0.2.0.zip">skill ZIP</a>. In Claude.ai or the desktop app, open Plugins, select Add, then Upload plugin. If your sidebar says Customize, go to Skills, click +, choose Create skill and Upload a skill. The <a href="https://github.com/usmanmahfooz/claude-3d-animator#install-in-30-seconds">GitHub installation guide</a> also covers Claude Code.</p><p>For local Claude Code on macOS or Linux, install the skill from the repository:</p>
+<pre><code>git clone https://github.com/usmanmahfooz/claude-3d-animator
+mkdir -p ~/.claude/skills
+cp -r claude-3d-animator/3d-animator ~/.claude/skills/</code></pre>
+<p>For rendering, use a C++20 compiler (g++ or clang++ as specified by the scene), FFmpeg and Python 3. The provided scripts run with Bash. This guide uses Bash and g++. If you're on Windows, see the repository's PowerShell installation instructions and use a compatible Bash environment for rendering.</p>
+<div class="note"><p><strong>Free skill, local rendering:</strong> The skill download is free. Claude access and the computer used to render may have their own costs or limits.</p></div></section>
+<section id="render"><h2>2. Compile a C++ scene and check a frame</h2><p>Before asking Claude for a long film, check that the renderer works. The built-in sunlit-room example contains a set, camera, lighting and an empty laptop screen intended for compositing. It is a useful starting point because it needs no separately downloaded extended style library.</p>
+<pre><code>cd claude-3d-animator/3d-animator/examples/sunlit-room
+bash ../../scripts/build.sh room.cpp
+bash ../../scripts/still.sh ./room 640 360 60 room-test.jpg 0
+bash ../../scripts/render.sh ./room 320 180 12 60 2 room-test.mp4
+
+ffprobe -v error -select_streams v:0 \
+  -show_entries stream=width,height,avg_frame_rate,nb_frames \
+  -of json room-test.mp4</code></pre>
+<figure><img src="https://usmanmahfooz.github.io/assets/sunlit-room-preview.jpg" alt="A 640 by 360 C++ rendered verification frame of a laptop and sunlit desk, with its blank display ready for compositing" width="640" height="360" loading="lazy"><figcaption>Actual test still rendered from the repository's sunlit-room scene. The blank laptop screen is intentional.</figcaption></figure>
+<p><strong>Verified example:</strong> The commands above compiled the scene and produced a 640 × 360 still and a 320 × 180 MP4 containing 12 frames at 60 fps on Linux on 26 December 2026. This is a short 0.2-second smoke test, not a completed film. See the <a href="https://github.com/usmanmahfooz/claude-3d-animator/tree/main/3d-animator/examples/sunlit-room">editable C++ example</a> and <a href="https://github.com/usmanmahfooz/claude-3d-animator/blob/main/3d-animator/scripts/render.sh">render script</a>.</p></section>
+<section id="styles"><h2>3. Choose a style from the 630-style library</h2><p>Use Style Atlas to compare material, mood, motion and lighting before generating a script. There is an extended library of 630 numbered looks and a separate built-in library of 30 looks, with some overlap. Each extended style has an animated preview; the extended editable source is installed separately.</p>
+<div class="media-grid"><a href="https://usmanmahfooz.github.io/claude-3d-animator/#style-503"><strong>503 / Wet streets at night</strong><span>Wet pavement, reflection, neon and street cinematography</span></a><a href="https://usmanmahfooz.github.io/claude-3d-animator/#style-630"><strong>630 / Liquid motion graphics</strong><span>Glossy fluid shapes, close-up motion and studio lighting</span></a></div>
+<p>To browse the bundled recipes locally, run these commands from the skill directory:</p>
+<pre><code>cd ~/.claude/skills/3d-animator
+python3 scripts/style_catalog.py find neon rain reflections
+python3 scripts/style_catalog.py show 503</code></pre>
+<p>The search was tested against the bundled catalog and returned styles 341, 503 and 524. Style 503 describes a tram at night and a light moving across wet pavement. Read the recipe and decide which elements are useful for your own original subject.</p>
+<h3>Extract and adapt a style</h3><p>When you need the editable extended source, install the pinned source cache once. The documented commands are:</p><pre><code>python3 scripts/style_catalog.py install
+python3 scripts/style_catalog.py extract 503 ./study-503
+cd study-503
+bash run.sh --preview 76
+bash run.sh</code></pre>
+<p>Read the extracted README before editing. The extended renderer is separate from the built-in engine, so retain each build's own headers and commands. Keep the MIT license notices with shared source; see the <a href="https://github.com/usmanmahfooz/claude-3d-animator/blob/main/3d-animator/references/style-catalog.md">extended catalog guide</a> and <a href="https://github.com/usmanmahfooz/claude-3d-animator/blob/main/3d-animator/references/source-notices.md">source notice</a> for attribution.</p></section>
+<section id="review"><h2>4. Ask Claude for a new scene, then review and export</h2><p>Start with a short brief. Specify the subject, materials, camera motion, duration, aspect ratio and the style you want. Ask Claude to build a small preview before a long render.</p>
+<pre><code>Use the 3d-animator skill. Build an original 5-second
+product animation of a brushed metal sphere on a black
+pedestal. Use a warm studio light, a slow orbit camera,
+and a 16:9 frame. Render a key still and a low-resolution
+motion preview first. Keep the C++ source editable.</code></pre>
+<p>Review the still for composition and lighting; review the motion preview for contact, reflections, shadows and camera timing. Once it looks right, render a final-resolution MP4. Preserve the source alongside the output so you can adapt it later. For the built-in renderer, the render script creates a high-quality intermediate MP4; follow the <a href="https://github.com/usmanmahfooz/claude-3d-animator/blob/main/3d-animator/references/workflow.md">workflow guide</a> for final composition and review.</p>
+<div class="note"><p><strong>Rendering tip:</strong> A short preview helps catch problems early. Rendering time varies with frame resolution, scene complexity, frame count and CPU resources.</p></div></section>
+<section><h2>Keep exploring</h2><p>Use the <a href="https://usmanmahfooz.github.io/claude-3d-animator/">interactive Style Atlas</a> or the <a href="https://usmanmahfooz.github.io/claude-3d-animator/lite.html">Lite gallery</a> to compare all 630 animated styles. Find the full skill and source on <a href="https://github.com/usmanmahfooz/claude-3d-animator">GitHub</a>, and tutorials on <a href="https://www.youtube.com/@UsmanWith-Ai">UsmanWithAi</a>.</p></section>
+</article></main><footer><a href="https://usmanmahfooz.github.io/#about">Designed by Usman Mahfooz (UsmanWithAi)</a><a href="https://usmanmahfooz.github.io/claude-3d-animator/">Style Atlas</a></footer></body></html>
