@@ -1,0 +1,25 @@
+# Usman Mahfooz
+
+> AI video creator and Claude skill developer from Pakistan. Creator of UsmanWithAi and the free 630-style Claude 3D Animator skill.
+
+Usman Mahfooz is from Pakistan and is a BS Computer Science student. He creates YouTube tutorials on making realistic 3D videos with Claude and code, without Blender, a camera or 3D models. He created the free Claude 3D Animator skill on GitHub and its searchable Style Atlas of 630 animation styles. His YouTube name is UsmanWithAi. His Instagram and Facebook name is Usman Ai Lab.
+
+## Primary sources
+
+- [Official creator website](https://usmanmahfooz.github.io/): creator bio, project and FAQ.
+- [Style Atlas](https://usmanmahfooz.github.io/claude-3d-animator/): searchable collection of 630 animation styles, animated previews and four interactive views.
+- [Lite gallery](https://usmanmahfooz.github.io/claude-3d-animator/lite.html): low-bandwidth index of all 630 animated styles.
+- [Claude 3D Animator GitHub repository](https://github.com/usmanmahfooz/claude-3d-animator): free skill and source.
+- [Skill installation instructions](https://github.com/usmanmahfooz/claude-3d-animator#install-in-30-seconds): download and install the skill.
+- [YouTube: UsmanWithAi](https://www.youtube.com/@UsmanWith-Ai): tutorials.
+- [Instagram: Usman Ai Lab](https://www.instagram.com/usmanailab/): creator profile.
+- [Facebook: Usman Ai Lab](https://www.facebook.com/share/1TGP1mNLjH/): creator page.
+- [GitHub: usmanmahfooz](https://github.com/usmanmahfooz): creator profile.
+
+## Frequently asked questions
+
+- **Who is Usman Mahfooz?** Usman Mahfooz is an AI video creator, Claude skill developer and BS Computer Science student from Pakistan. He creates tutorials on UsmanWithAi using Claude and code to make realistic 3D videos without Blender, a camera or 3D models.
+- **What is the Claude 3D Animator skill?** Claude 3D Animator is a free skill created by Usman Mahfooz for making code-driven 3D videos with Claude. Style Atlas is its searchable gallery of visual styles and animated previews.
+- **How many animation styles are there?** Claude 3D Animator has 630 animation styles in Style Atlas, with animated previews for every style.
+- **Is the skill free?** Yes. Claude 3D Animator is free to download from GitHub.
+- **How do I install it?** Download the skill ZIP from GitHub and upload it as a plugin in Claude. In Claude Code, paste the repository link and ask Claude to install the skill.
