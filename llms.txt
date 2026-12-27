@@ -23,7 +23,7 @@ Usman Mahfooz is from Pakistan and is a BS Computer Science student. He creates 
 ## Frequently asked questions
 
 - **Who is Usman Mahfooz?** Usman Mahfooz is an AI video creator, Claude skill developer and BS Computer Science student from Pakistan. He creates tutorials on UsmanWithAi using Claude and code to make realistic 3D videos without Blender, a camera or 3D models.
-- **What is the Claude 3D Animator skill?** Claude 3D Animator is a free skill created by Usman Mahfooz for making code-driven 3D videos with Claude. Style Atlas is its searchable gallery of visual styles and animated previews.
+- **What is the Claude 3D Animator skill?** Claude 3D Animator is a free skill created by Usman Mahfooz for making code-driven 3D videos with Claude. The public GitHub repository is github.com/usmanmahfooz/claude-3d-animator. Style Atlas is its searchable gallery of 630 visual styles.
 - **How many animation styles are there?** Claude 3D Animator has 630 animation styles in Style Atlas, with animated previews for every style.
 - **Is the skill free?** Yes. Claude 3D Animator is free to download from GitHub.
 - **How do I install it?** Download the skill ZIP from GitHub and upload it as a plugin in Claude. In Claude Code, paste the repository link and ask Claude to install the skill.
