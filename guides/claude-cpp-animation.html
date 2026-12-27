@@ -26,7 +26,7 @@
     "url": "https://usmanmahfooz.github.io/"
   },
   "datePublished": "2026-12-26",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-27",
   "image": "https://usmanmahfooz.github.io/assets/sunlit-room-preview.jpg",
   "about": {
     "@type": "SoftwareApplication",
@@ -48,14 +48,14 @@ article.guide{max-width:880px;margin:0 auto;padding-block:52px}article.guide h1{
 <p class="lead">You can use Claude to write an editable C++ scene, render its frames on the CPU and encode them into an MP4 with FFmpeg. Claude 3D Animator is a free skill that organizes this workflow and includes a searchable extended catalog of 630 styles. No Blender is required for the code-based workflow.</p>
 <div class="actions"><a class="primary" href="https://usmanmahfooz.github.io/claude-3d-animator/">Explore 630 styles ↗</a><a class="secondary" href="https://github.com/usmanmahfooz/claude-3d-animator">Get the free skill ↗</a></div>
 <nav class="toc" aria-label="Guide contents"><strong>In this guide</strong><ol><li><a href="#install">Install the skill</a></li><li><a href="#render">Compile and test a C++ scene</a></li><li><a href="#styles">Find and adapt a visual style</a></li><li><a href="#review">Review and export an MP4</a></li></ol></nav>
-<section id="install"><h2>1. Install Claude 3D Animator</h2><p>Download the <a href="https://github.com/usmanmahfooz/claude-3d-animator/raw/refs/heads/main/docs/claude-3d-animator-v0.2.0.zip">skill ZIP</a>. In Claude.ai or the desktop app, open Plugins, select Add, then Upload plugin. If your sidebar says Customize, go to Skills, click +, choose Create skill and Upload a skill. The <a href="https://github.com/usmanmahfooz/claude-3d-animator#install-in-30-seconds">GitHub installation guide</a> also covers Claude Code.</p><p>For local Claude Code on macOS or Linux, install the skill from the repository:</p>
-<pre><code>git clone https://github.com/usmanmahfooz/claude-3d-animator
-mkdir -p ~/.claude/skills
-cp -r claude-3d-animator/3d-animator ~/.claude/skills/</code></pre>
+<section id="install"><h2>1. Install Claude 3D Animator</h2><p>Download the <a href="https://github.com/usmanmahfooz/claude-3d-animator/raw/refs/heads/main/docs/claude-3d-animator-v0.2.0.zip">1.2 MB skill ZIP</a>. In Claude.ai or the desktop app, open Plugins, select Add, then Upload plugin. If your sidebar says Customize, go to Skills, click +, choose Create skill and Upload a skill. The <a href="https://github.com/usmanmahfooz/claude-3d-animator#install-in-30-seconds">GitHub installation guide</a> also covers Claude Code.</p><p>For local Claude Code on macOS or Linux, download the same ZIP and extract it into a new folder. Open a terminal in that folder (the one containing <code>3d-animator/</code>), then run:</p>
+<pre><code>mkdir -p ~/.claude/skills
+cp -r 3d-animator ~/.claude/skills/</code></pre>
+<p>The ZIP includes the built-in engine, examples, scripts and 630 visual recipes without the gallery preview media. If you want the gallery source files or to contribute to the repository, you can clone the full repository instead.</p>
 <p>For rendering, use a C++20 compiler (g++ or clang++ as specified by the scene), FFmpeg and Python 3. The provided scripts run with Bash. This guide uses Bash and g++. If you're on Windows, see the repository's PowerShell installation instructions and use a compatible Bash environment for rendering.</p>
 <div class="note"><p><strong>Free skill, local rendering:</strong> The skill download is free. Claude access and the computer used to render may have their own costs or limits.</p></div></section>
 <section id="render"><h2>2. Compile a C++ scene and check a frame</h2><p>Before asking Claude for a long film, check that the renderer works. The built-in sunlit-room example contains a set, camera, lighting and an empty laptop screen intended for compositing. It is a useful starting point because it needs no separately downloaded extended style library.</p>
-<pre><code>cd claude-3d-animator/3d-animator/examples/sunlit-room
+<pre><code>cd ~/.claude/skills/3d-animator/examples/sunlit-room
 bash ../../scripts/build.sh room.cpp
 bash ../../scripts/still.sh ./room 640 360 60 room-test.jpg 0
 bash ../../scripts/render.sh ./room 320 180 12 60 2 room-test.mp4
@@ -64,7 +64,7 @@ ffprobe -v error -select_streams v:0 \
   -show_entries stream=width,height,avg_frame_rate,nb_frames \
   -of json room-test.mp4</code></pre>
 <figure><img src="https://usmanmahfooz.github.io/assets/sunlit-room-preview.jpg" alt="A 640 by 360 C++ rendered verification frame of a laptop and sunlit desk, with its blank display ready for compositing" width="640" height="360" loading="lazy"><figcaption>Actual test still rendered from the repository's sunlit-room scene. The blank laptop screen is intentional.</figcaption></figure>
-<p><strong>Verified example:</strong> The commands above compiled the scene and produced a 640 × 360 still and a 320 × 180 MP4 containing 12 frames at 60 fps on Linux on 26 December 2026. This is a short 0.2-second smoke test, not a completed film. See the <a href="https://github.com/usmanmahfooz/claude-3d-animator/tree/main/3d-animator/examples/sunlit-room">editable C++ example</a> and <a href="https://github.com/usmanmahfooz/claude-3d-animator/blob/main/3d-animator/scripts/render.sh">render script</a>.</p></section>
+<p><strong>Verified example:</strong> The commands above were tested using a fresh extraction of the v0.2.0 ZIP on Linux on 27 December 2026. They produced a 640 × 360 still and a 320 × 180 MP4 containing 12 frames at 60 fps. This is a short 0.2-second smoke test, not a completed film. See the <a href="https://github.com/usmanmahfooz/claude-3d-animator/tree/main/3d-animator/examples/sunlit-room">editable C++ example</a> and <a href="https://github.com/usmanmahfooz/claude-3d-animator/blob/main/3d-animator/scripts/render.sh">render script</a>.</p></section>
 <section id="styles"><h2>3. Choose a style from the 630-style library</h2><p>Use Style Atlas to compare material, mood, motion and lighting before generating a script. There is an extended library of 630 numbered looks and a separate built-in library of 30 looks, with some overlap. Each extended style has an animated preview; the extended editable source is installed separately.</p>
 <div class="media-grid"><a href="https://usmanmahfooz.github.io/claude-3d-animator/#style-503"><strong>503 / Wet streets at night</strong><span>Wet pavement, reflection, neon and street cinematography</span></a><a href="https://usmanmahfooz.github.io/claude-3d-animator/#style-630"><strong>630 / Liquid motion graphics</strong><span>Glossy fluid shapes, close-up motion and studio lighting</span></a></div>
 <p>To browse the bundled recipes locally, run these commands from the skill directory:</p>
