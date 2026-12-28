@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://usmanmahfooz.github.io/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://usmanmahfooz.github.io/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://usmanmahfooz.github.io/claude-3d-animator/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://usmanmahfooz.github.io/claude-3d-animator/lite.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://usmanmahfooz.github.io/guides/claude-cpp-animation.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://usmanmahfooz.github.io/guides/cpp-kinetic-typography.html</loc><lastmod>2026-12-27</lastmod>
+  <url><loc>https://usmanmahfooz.github.io/guides/cpp-kinetic-typography.html</loc><lastmod>2026-12-28</lastmod>
     <video:video><video:thumbnail_loc>https://usmanmahfooz.github.io/assets/title-timing-poster.jpg</video:thumbnail_loc><video:title>Style Atlas Motion Lab: Kinetic Typography Timing</video:title><video:description>Watch a tested 5-second C++ kinetic typography comparison. Learn how easing, letter width and a readable hold change a title animation.</video:description><video:content_loc>https://usmanmahfooz.github.io/assets/title-timing.mp4</video:content_loc><video:duration>5</video:duration><video:publication_date>2026-12-27T22:54:00+05:00</video:publication_date></video:video>
   </url>
+  <url><loc>https://usmanmahfooz.github.io/guides/variable-width-kinetic-typography.html</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
