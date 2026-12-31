@@ -1,5 +1,5 @@
 """Composite the same alpha cutout twice; apply signed motion to ground once."""
-import csv, subprocess, sys
+import csv, subprocess, sys, math
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 src, csvfile, output = map(Path, sys.argv[1:4])
@@ -23,10 +23,17 @@ for i,row in enumerate(rows[:-1]):
         d=ImageDraw.Draw(slab); d.rectangle((0,647,540,H),fill='#364757')
         d.line((0,647,540,647),fill='#a3bac5',width=2)
         shift=float(row['x_720px'])*w/720 if panel else 0
-        for x in range(-100,640,90):
-            xx=round(x-shift%90)
-            d.line((xx,647,xx,681),fill='#a3bac5',width=3)
-            d.ellipse((xx-3,644,xx+3,650),fill='#e8b872')
+        # 160px spacing keeps adjacent-frame travel below half a repeat
+        # for this 12fps example. Tie marker identity to its world index.
+        spacing=160
+        first=math.floor(shift/spacing)-1
+        last=math.ceil((shift+540)/spacing)+1
+        for marker in range(first,last+1):
+            xx=round(marker*spacing-shift)
+            color='#e8b872' if marker%2==0 else '#90c9de'
+            d.line((xx,647,xx,681),fill=color,width=3)
+            d.ellipse((xx-3,644,xx+3,650),fill=color)
+            d.text((xx+6,654),str(marker),font=tiny,fill=color)
         slab.paste(art,(90,55),art)
         d=ImageDraw.Draw(slab); d.rectangle((0,0,540,75),fill='#0e1620')
         d.text((20,13),'STATIC GROUND' if panel==0 else 'MOTION-SYNCED GROUND',font=heading,fill='#ffb68c' if panel==0 else '#86e2c3')
