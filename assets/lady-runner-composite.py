@@ -41,7 +41,6 @@ for i,row in enumerate(rows[:-1]):
         d.text((20,689),f"{float(row['seconds']):04.1f}s  |  applied ground X: {-shift:.0f}px",font=tiny,fill='#e9eff3')
         im.paste(slab,(ox,0))
     ImageDraw.Draw(im).line((539,0,539,720),fill='#738899',width=2)
-    if i in (0,36,52,90,119): im.save(output.parent/f"sample-{i:03d}.jpg",quality=94)
     q.stdin.write(im.tobytes())
 assert not p.stdout.read(1)
 q.stdin.close(); assert q.wait()==0 and p.wait()==0
