@@ -72,7 +72,7 @@ ffprobe -v error -select_streams v:0 \
 python3 scripts/style_catalog.py find neon rain reflections
 python3 scripts/style_catalog.py show 503</code></pre>
 <p>The search was tested against the bundled catalog and returned styles 341, 503 and 524. Style 503 describes a tram at night and a light moving across wet pavement. Read the recipe and decide which elements are useful for your own original subject.</p>
-<h3>Extract and adapt a style</h3><p>When you need the editable extended source, install the pinned source cache once. The documented commands are:</p><pre><code>python3 scripts/style_catalog.py install
+<h3>Extract and adapt a style</h3><p>All 630 bundled recipes can be searched offline with Python 3. To extract an editable project for the first time, you also need Git and an internet connection (about 55 MB for the source checkout, plus Git data). Once the pinned source cache is installed, extraction works offline. The extracted renderer requires Clang++ with C++20 support, Bash and FFmpeg. The built-in sunlit-room test above uses g++ and does not need the extended source download.</p><p>The documented commands are:</p><pre><code>python3 scripts/style_catalog.py install
 python3 scripts/style_catalog.py extract 503 ./study-503
 cd study-503
 bash run.sh --preview 76
